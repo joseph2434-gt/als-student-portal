@@ -162,6 +162,80 @@
       background: #1877c2;
       border-radius: 4px;
     }
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #0006;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 24px 18px 24px;
+      min-width: 320px;
+      max-width: 98vw;
+      box-shadow: 0 8px 32px #0003;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 10px; right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.5em;
+      color: #1877c2;
+      cursor: pointer;
+    }
+    .modal-title {
+      font-size: 1.2em;
+      color: #1877c2;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+    .modal-table th, .modal-table td {
+      border: 1px solid #19507d;
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .modal-table th {
+      background: #b3d6f7;
+      color: #19507d;
+    }
+    .modal-lacking {
+      color: #c00;
+      font-weight: bold;
+    }
+    .modal-checkmark {
+      color: #1877c2;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .modal-checkmark.checked {
+      color: #fff;
+      background: #1877c2;
+      border-radius: 4px;
+      padding: 0 6px;
+    }
+    .student-name-link {
+      color: #1877c2;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: inherit;
+      font-family: inherit;
+      padding: 0;
+    }
     @media (max-width: 900px) {
       .school-name { font-size: 1.1em; }
       .sheet-banner { padding: 10px 0 10px 5px; }
@@ -178,44 +252,102 @@
         <span class="school-name">ALS SHS GRADE 11</span>
       </div>
       <div class="tab-bar" id="section-tabs"></div>
-      <div class="subtab-bar" id="subject-tabs"></div>
+      <!-- Removed subject tabs -->
+      <!-- <div class="subtab-bar" id="subject-tabs"></div> -->
     </div>
     <div id="records-root"></div>
+    <!-- Modal root -->
+    <div id="modal-root"></div>
   </div>
   <script>
-  // DATA: Now each subject has its own activityCount and performanceTask per student
+  // --- DATA: Only define subjects once per section, students are listed separately ---
   const DATA = [
     {
       section: "Kyanite",
       subjects: [
+        { name: "Math", activityCount: 8 },
+        { name: "English", activityCount: 5 },
+        { name: "Komsik", activityCount: 8 }
+      ],
+      students: [
         {
-          name: "Math",
-          activityCount: 8,
-          students: [
+          name: "Rassel",
+          gender: "Male",
+          subjects: [
             {
-              name: "Rassel",
-              gender: "Male",
               drive: "https://drive.google.com/file/d/kyanite-math-juan",
               activities: [false, true, false, false, false, true, false, false],
               performanceTask: true
             },
             {
-              name: "Rocelyn",
-              gender: "Female",
               drive: "https://drive.google.com/file/d/kyanite-math-juan",
               activities: [false, true, false, false, false, true, false, false],
               performanceTask: true
             },
             {
-              name: "Tina",
-              gender: "Male",
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            }
+          ]
+        },
+        {
+          name: "Rocelyn",
+          gender: "Female",
+          subjects: [
+            {
               drive: "https://drive.google.com/file/d/kyanite-math-juan",
               activities: [false, true, false, false, false, true, false, false],
               performanceTask: true
             },
             {
-              name: "Monica",
-              gender: "Female",
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            }
+          ]
+        },
+        {
+          name: "Tina",
+          gender: "Male",
+          subjects: [
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-juan",
+              activities: [false, true, false, false, false, true, false, false],
+              performanceTask: true
+            }
+          ]
+        },
+        {
+          name: "Monica",
+          gender: "Female",
+          subjects: [
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-maria",
+              activities: [true, true, true, true, false, true, true, true],
+              performanceTask: false
+            },
+            {
+              drive: "https://drive.google.com/file/d/kyanite-math-maria",
+              activities: [true, true, true, true, false],
+              performanceTask: false
+            },
+            {
               drive: "https://drive.google.com/file/d/kyanite-math-maria",
               activities: [true, true, true, true, false, true, true, true],
               performanceTask: false
@@ -223,25 +355,41 @@
           ]
         },
         {
-          name: "English",
-          activityCount: 5,
-          students: [
+          name: "Alex Cruz",
+          gender: "Male",
+          subjects: [
             {
-              name: "Alex Cruz",
-              gender: "Male",
               drive: "https://drive.google.com/file/d/chrysoberyl-english-alex",
-              activities: [false, false, false, false, false],
+              activities: [false, false, false, false, false, false, false, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/chrysoberyl-english-alex",
+              activities: [false, true, false, false, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/chrysoberyl-english-alex",
+              activities: [false, false, false, false, false, false, false, false],
               performanceTask: true
             }
           ]
         },
         {
-          name: "Komsik",
-          activityCount: 8,
-          students: [
+          name: "Pedro Reyes",
+          gender: "Male",
+          subjects: [
             {
-              name: "Pedro Reyes",
-              gender: "Male",
+              drive: "https://drive.google.com/file/d/kyanite-english-pedro",
+              activities: [false, false, false, false, false, false, false, false],
+              performanceTask: false
+            },
+            {
+              drive: "https://drive.google.com/file/d/kyanite-english-pedro",
+              activities: [false, false, false, false, false],
+              performanceTask: false
+            },
+            {
               drive: "https://drive.google.com/file/d/kyanite-english-pedro",
               activities: [false, false, false, false, false, false, false, false],
               performanceTask: false
@@ -253,26 +401,36 @@
     {
       section: "Chrysoberyl",
       subjects: [
+        { name: "Math", activityCount: 10 },
+        { name: "English", activityCount: 5 }
+      ],
+      students: [
         {
-          name: "Math",
-          activityCount: 10,
-          students: [
+          name: "Liza Dizon",
+          gender: "Female",
+          subjects: [
             {
-              name: "Liza Dizon",
-              gender: "Female",
               drive: "https://drive.google.com/file/d/chrysoberyl-math-liza",
               activities: [true, false, true, false, true, false, true, false, true, false],
+              performanceTask: true
+            },
+            {
+              drive: "https://drive.google.com/file/d/chrysoberyl-math-liza",
+              activities: [true, false, true, false, true],
               performanceTask: true
             }
           ]
         },
         {
-          name: "English",
-          activityCount: 5,
-          students: [
+          name: "Alex Cruz",
+          gender: "Male",
+          subjects: [
             {
-              name: "Alex Cruz",
-              gender: "Male",
+              drive: "https://drive.google.com/file/d/chrysoberyl-english-alex",
+              activities: [false, false, false, false, false, false, false, false, false, false],
+              performanceTask: false
+            },
+            {
               drive: "https://drive.google.com/file/d/chrysoberyl-english-alex",
               activities: [false, false, false, false, false],
               performanceTask: false
@@ -283,9 +441,8 @@
     }
   ];
 
-  // State
   let currentSectionIdx = 0;
-  let currentSubjectIdx = 0;
+  let expandedStudent = null; // Track which student is expanded
 
   function renderSectionTabs() {
     const sectionTabs = document.getElementById('section-tabs');
@@ -296,40 +453,24 @@
       btn.textContent = sec.section;
       btn.onclick = () => {
         currentSectionIdx = idx;
-        currentSubjectIdx = 0;
+        expandedStudent = null;
         renderSectionTabs();
-        renderSubjectTabs();
         renderTable();
       };
       sectionTabs.appendChild(btn);
     });
   }
 
-  function renderSubjectTabs() {
-    const subjectTabs = document.getElementById('subject-tabs');
-    subjectTabs.innerHTML = '';
-    const sec = DATA[currentSectionIdx];
-    sec.subjects.forEach((subj, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'subtab-btn' + (idx === currentSubjectIdx ? ' active' : '');
-      btn.textContent = subj.name;
-      btn.onclick = () => {
-        currentSubjectIdx = idx;
-        renderSubjectTabs();
-        renderTable();
-      };
-      subjectTabs.appendChild(btn);
-    });
+  function getAllStudentsInSection(section) {
+    return section.students;
   }
 
   function renderTable() {
     const sec = DATA[currentSectionIdx];
-    const subj = sec.subjects[currentSubjectIdx];
-    const activityCount = subj.activityCount || 10; // fallback to 10 if not set
+    const students = getAllStudentsInSection(sec);
     const root = document.getElementById('records-root');
     let html = `
       <div class="section-title">Section: ${sec.section}</div>
-      <div class="subject-title">Subject: ${subj.name}</div>
       <div class="students-table-wrapper">
       <table class="subject-table">
         <thead>
@@ -337,36 +478,88 @@
             <th class="student-no-header">No.</th>
             <th class="student-name-header">STUDENT'S NAME</th>
             <th class="student-gender-header">GENDER</th>
-            ${Array.from({length:activityCount},(_,i)=>`<th class="category">ACT${i+1}</th>`).join('')}
-            <th class="category">Performance Task</th>
-            <th class="category">Google Drive</th>
           </tr>
         </thead>
         <tbody>
     `;
-    subj.students.forEach((student, idx) => {
+    students.forEach((student, idx) => {
       html += `<tr>
         <td class="student-no">${idx+1}</td>
-        <td class="student-name-cell">${student.name}</td>
-        <td class="student-gender-cell">${student.gender || ''}</td>
-        ${Array.from({length:activityCount},(_,i)=>
-          `<td>
-            <span class="checkmark-static${student.activities[i] ? ' checked' : ''}">${student.activities[i] ? '✔️' : ''}</span>
-          </td>`
-        ).join('')}
-        <td>
-          <span class="checkmark-static${student.performanceTask ? ' checked' : ''}">${student.performanceTask ? '✔️' : ''}</span>
+        <td class="student-name-cell">
+          <button class="student-name-link" onclick="expandStudent('${encodeURIComponent(student.name)}')">${student.name}</button>
         </td>
-        <td class="drive-link-cell"><a href="${student.drive}" target="_blank">View</a></td>
+        <td class="student-gender-cell">${student.gender || ''}</td>
       </tr>`;
+      if (expandedStudent === student.name) {
+        html += `<tr><td colspan="3">${renderStudentDetails(student, sec)}</td></tr>`;
+      }
     });
     html += '</tbody></table></div>';
     root.innerHTML = html;
   }
 
-  // Initial render
+  function renderStudentDetails(student, sec) {
+    // Each student.subjects aligns with sec.subjects
+    let html = `
+      <table class="modal-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Activities</th>
+            <th>Performance Task</th>
+            <th>Google Drive</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    sec.subjects.forEach((subj, subjIdx) => {
+      const stuSubj = student.subjects[subjIdx];
+      // Render activities as a table
+      let activitiesTable = `<table style="margin:auto;border-collapse:collapse;"><tr>`;
+      for (let i = 0; i < subj.activityCount; i++) {
+        activitiesTable += `<th style="border:1px solid #19507d;padding:2px 6px;background:#e4f2fd;">${i+1}</th>`;
+      }
+      activitiesTable += `</tr><tr>`;
+      for (let i = 0; i < subj.activityCount; i++) {
+        activitiesTable += `<td style="border:1px solid #19507d;padding:2px 6px;">
+          <span class="modal-checkmark${stuSubj && stuSubj.activities[i] ? ' checked' : ''}">${stuSubj && stuSubj.activities[i] ? '✔️' : ''}</span>
+        </td>`;
+      }
+      activitiesTable += `</tr></table>`;
+
+      html += `
+        <tr>
+          <td>${subj.name}</td>
+          <td>${activitiesTable}</td>
+          <td>
+            <span class="modal-checkmark${stuSubj && stuSubj.performanceTask ? ' checked' : ''}">${stuSubj && stuSubj.performanceTask ? '✔️' : ''}</span>
+          </td>
+          <td><a href="${stuSubj ? stuSubj.drive : '#'}" target="_blank">View</a></td>
+        </tr>
+      `;
+    });
+    html += `
+        </tbody>
+      </table>
+      <button style="margin-top:8px;background:#e4f2fd;border:1px solid #1877c2;color:#1877c2;padding:4px 12px;border-radius:4px;cursor:pointer;" onclick="collapseStudent()">Close</button>
+    `;
+    return html;
+  }
+
+  function expandStudent(studentNameEnc) {
+    expandedStudent = decodeURIComponent(studentNameEnc);
+    renderTable();
+  }
+
+  function collapseStudent() {
+    expandedStudent = null;
+    renderTable();
+  }
+
+  window.expandStudent = expandStudent;
+  window.collapseStudent = collapseStudent;
+
   renderSectionTabs();
-  renderSubjectTabs();
   renderTable();
   </script>
 </body>
